@@ -17,7 +17,7 @@ Uma equipe recebe PDFs em uma pasta. Há cópias com nomes diferentes, documento
 
 ## Comecem aqui
 
-Consulte a [demonstração individual](03-heraldo/README.md) para acompanhar o fluxo de revisão.
+No Windows, extraiam a pasta inteira, abram o Docker Desktop com containers Linux e executem INICIAR_WINDOWS.cmd. O script inicia os serviços locais e aguarda as interfaces. Para parar sem apagar os volumes, usem PARAR_WINDOWS.cmd. No Linux usem bash iniciar.sh. Os comandos manuais estão abaixo.
 
 Para ver a cópia compartilhada do portal, usem o link individualmente autorizado pela Iara e dados fictícios. Os botões do Prefect e do MLflow apontam para o computador de quem clica, por isso usem esses botões apenas na instalação local.
 
