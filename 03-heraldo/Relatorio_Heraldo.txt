@@ -1,0 +1,58 @@
+DOCFLUX  |  03  •  FALHAS E REVISÃO
+Heraldo Moraes  •  Demonstração local com documentos fictícios
+
+O modelo v1 classificou 05-teste-ml.pdf como Boleto (R$ 643,20, confiança de 99,5%). No 06-teste-ml.pdf, a sugestão Contrato atingiu 58,4%, abaixo do mínimo de 76%. O texto combina sinais de contrato e apólice. A escolha didática de Contrato por R$ 190,80 considerou a cláusula e a falta de identificação da seguradora ou do número de apólice. Não se trata de validação jurídica.
+
+No Prefect, a tarefa tratar-5df encontrou uma falha transitória simulada às 13h33min08s de Brasília. O agendamento indicou Retry 1/2 com espera de três segundos. Às 13h33min24s, a tarefa encaminhou duvida.pdf para revisão e concluiu com sucesso. A tentativa incidiu em duvida.pdf, não no arquivo 06. O lote spotted-bulldog terminou com 10 classificados, 1 repetido, 1 revisão e 1 quarentena.
+http://127.0.0.1:14221/runs/flow-run/1295e61f-5182-4671-a7d1-bc540a8fdc9a
+
+O lote stylish-pronghorn recebeu os PDFs enviados pelo portal (04, 05 e 06), com 2 classificações, 1 revisão e 13 repetições. O erro de leitura de invalido.pdf foi “Stream has ended unexpectedly”. O vínculo manual com 04-corrigido.pdf preserva o original, sem duplicar R$ 320,00. O portal não verifica equivalência documental. O nome do responsável é declarado no formulário. Os resultados iniciais dos lotes continuam visíveis em Execuções.
+
+REPRODUÇÃO LOCAL
+
+Em uma cópia nova com nome de projeto próprio e portas livres, use os comandos do README em sequência.
+
+docker compose config -q
+docker compose build prefect
+docker compose up -d --no-build
+docker compose exec fluxo python documentos.py --extras
+docker compose exec fluxo touch data/simular-falha
+docker compose logs -f fluxo
+
+Após o treinamento, aguarde o lote. Em Enviar PDFs, carregue 04, 05 e 06 da pasta demonstracao. Confira 05 em Documentos. Em Revisão, selecione 06, confirme a categoria e preencha responsável e justificativa. Em Quarentena, vincule invalido.pdf à nota 04 já classificada e confira Auditoria. Os identificadores variam a cada execução. Reenviar os mesmos PDFs no ambiente usado gera repetições.
+
+ROTEIRO DO VÍDEO  |  Capturas do Edge com cortes e legendas incorporadas
+
+0:00  Triagem de PDFs
+Enviei dois testes de classificação e uma nota corrigida pelo portal DocFlux.
+
+0:05  05   /   Boleto
+Linha digitável, pagador e vencimento identificam o boleto de R$ 643,20. O modelo v1 acertou a categoria com 99,5% de confiança.
+
+0:13  06   /   Revisão
+O PDF de R$ 190,80 mistura contrato e apólice, cláusula e cobertura. O modelo sugeriu Contrato com 58,4%. O mínimo para aprovar é 76%.
+
+0:22  Decisão humana
+Confirmei Contrato pela referência a cláusula e contrato. Neste exemplo, não há seguradora nem número de apólice.
+
+0:31  Auditoria
+A auditoria registra a categoria, o valor, a justificativa e meu nome.
+
+0:37  Prefect   /   Falha temporária
+Gerei os extras e criei o marcador simular-falha no contêiner do fluxo.
+
+0:43  Recuperação automática
+O Prefect agendou a tentativa 1 de 2 para três segundos depois. A tarefa tratar-5df voltou a rodar e terminou com sucesso.
+
+0:53  Quarentena
+A leitura de invalido.pdf parou antes do fim do arquivo. O fluxo isolou o PDF e o excluiu dos totais por categoria.
+
+1:00  Correção manual
+Vinculei a nota fictícia 04-corrigido.pdf, de R$ 320,00. O vínculo preserva o original e evita contar a nota duas vezes.
+
+1:08  Histórico de decisões
+A auditoria permite consultar a revisão do 06 e a substituição do inválido.
+
+1:14  Execuções
+O histórico mantém o resultado inicial de cada lote, mesmo após a revisão.
+
